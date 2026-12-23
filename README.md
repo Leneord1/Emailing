@@ -1,12 +1,59 @@
 # Sentinel — AI Email Compartmentalization
 
-Documentation-first design for a local Java desktop application that synchronizes email from Gmail, categorizes messages into user-defined compartments, and escalates uncertain classifications for human review.
+Local Java desktop application that synchronizes email from Gmail, categorizes messages into user-defined compartments, and escalates uncertain classifications for human review.
 
-**Status:** Proposed four-week MVP. No application code has been implemented.
+**Status:** MVP implementation. Architecture documents remain in `docs/`.
 
 ## Architecture
 
-JavaFX MVVM, Java modular monolith, SQLite persistence, read-only Gmail integration, replaceable AI provider, and persistent background jobs. Mermaid diagrams document the intended architecture and workflows.
+JavaFX MVVM, Java modular monolith, SQLite persistence, read-only Gmail integration, replaceable AI provider, and persistent background jobs.
+
+## Requirements
+
+- JDK 25
+- Maven 3.9+
+
+## Run
+
+```bash
+mvn javafx:run
+```
+
+On first launch the app uses a built-in demo mailbox so classification can be exercised without Gmail credentials.
+
+## Gmail setup
+
+1. Create a Google Cloud project and enable the Gmail API.
+2. Create an OAuth desktop client and download `client_secret.json`.
+3. Copy the file to `%LOCALAPPDATA%\Sentinel\credentials\client_secret.json`.
+4. In the app, choose **Connect Gmail** and approve the read-only scope `gmail.readonly`.
+
+OAuth tokens are stored encrypted under the local Sentinel application directory. Tokens, API keys, and mailbox contents must not be committed.
+
+## Optional external AI
+
+Local heuristic classification is enabled by default. To use an OpenAI-compatible provider:
+
+1. Open **Settings**.
+2. Enable **Allow external AI classification**.
+3. Enter the API base URL, model, and key.
+4. Leave redaction enabled unless you explicitly need raw content sent.
+
+Email text is treated as untrusted. Model output is schema-validated; unknown compartments, malformed JSON, and action fields are rejected and sent to human review.
+
+## Tests
+
+```bash
+mvn test
+npm test
+```
+
+## Lint
+
+```bash
+mvn checkstyle:check
+npm run lint
+```
 
 ## Documentation
 
@@ -30,11 +77,11 @@ JavaFX MVVM, Java modular monolith, SQLite persistence, read-only Gmail integrat
 - Human review, correction history, bounded background processing and auditability.
 - No email mutation, distributed infrastructure, or model retraining in the MVP.
 
-## Open design decisions
+## Locked MVP defaults
 
-- Classification thresholds, conflict resolution and evaluation targets.
-- Concurrency, retry and lease limits.
-- Provider selection; external AI consent and redaction policies.
-- Database migration details, secure credential storage and retention.
+- Auto-assign confidence threshold: `0.75` for heuristic/LLM, `0.80` for cache/sender/rules.
+- Conflicting rules at the same top priority require review; a strictly higher priority wins.
+- Job workers: `4`; lease: `120s`; retries: `5` with capped exponential backoff and jitter.
+- External AI is off until the user grants consent and stores a key.
 
 No confidential email data, credentials, or provider keys should be committed to this repository.

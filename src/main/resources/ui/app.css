@@ -1,0 +1,41 @@
+.root {
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-background-color: -color-bg-default;
+}
+
+.sidebar {
+    -fx-background-color: -color-bg-subtle;
+    -fx-padding: 16;
+    -fx-spacing: 8;
+    -fx-pref-width: 210;
+}
+
+.brand {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.nav-button {
+    -fx-max-width: Infinity;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.content {
+    -fx-padding: 16;
+    -fx-spacing: 12;
+}
+
+.muted {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.card {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+}
+
+.status-bar {
+    -fx-padding: 8 16 8 16;
+    -fx-background-color: -color-bg-subtle;
+}

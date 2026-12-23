@@ -1,0 +1,60 @@
+{
+  "accountEmail": "demo@localhost",
+  "historyId": "1001",
+  "messages": [
+    {
+      "providerId": "demo-1",
+      "threadId": "t1",
+      "sender": "payroll@company.example",
+      "recipients": "demo@localhost",
+      "subject": "Your invoice INV-2041 is ready",
+      "body": "Please find the attached invoice for March services. Amount due is listed on the statement.",
+      "receivedAt": "2026-03-02T09:15:00Z"
+    },
+    {
+      "providerId": "demo-2",
+      "threadId": "t2",
+      "sender": "news@weekly.example",
+      "recipients": "demo@localhost",
+      "subject": "Weekly digest: product updates",
+      "body": "This newsletter contains product updates and unsubscribe instructions.",
+      "receivedAt": "2026-03-03T11:00:00Z"
+    },
+    {
+      "providerId": "demo-3",
+      "threadId": "t3",
+      "sender": "alex@family.example",
+      "recipients": "demo@localhost",
+      "subject": "Dinner on Saturday?",
+      "body": "Are you free Saturday evening? We could meet around 7.",
+      "receivedAt": "2026-03-03T18:22:00Z"
+    },
+    {
+      "providerId": "demo-4",
+      "threadId": "t4",
+      "sender": "hr@acme.example",
+      "recipients": "demo@localhost",
+      "subject": "Interview schedule for next week",
+      "body": "Please confirm your availability for the engineering interview panel.",
+      "receivedAt": "2026-03-04T08:05:00Z"
+    },
+    {
+      "providerId": "demo-5",
+      "threadId": "t5",
+      "sender": "orders@shop.example",
+      "recipients": "demo@localhost",
+      "subject": "Your order has shipped",
+      "body": "Your package is on the way. Track the shipment from your account.",
+      "receivedAt": "2026-03-04T14:40:00Z"
+    },
+    {
+      "providerId": "demo-6",
+      "threadId": "t6",
+      "sender": "unknown@random.example",
+      "recipients": "demo@localhost",
+      "subject": "Quick question",
+      "body": "Can you look at this when you have a moment? It is not urgent.",
+      "receivedAt": "2026-03-05T16:10:00Z"
+    }
+  ]
+}

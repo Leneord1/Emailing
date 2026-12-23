@@ -1,0 +1,9 @@
+{
+  "name": "sentinel",
+  "private": true,
+  "description": "Lint and test entrypoints for the Sentinel Java application.",
+  "scripts": {
+    "lint": "mvn -q checkstyle:check",
+    "test": "mvn -q test"
+  }
+}
